@@ -2069,6 +2069,11 @@
     .link-field input,.link-field select { min-height:44px; padding:10px; border:1px solid #59647a; border-radius:8px; background:#0b101c; color:#fff; font-size:16px; width:100%; }
     .modal-actions { flex-wrap:wrap; }
     .modal-actions button,.modal-actions a { min-height:44px; display:inline-flex; align-items:center; text-decoration:none; }
+    #accountSafety {border:1px solid #45556e;border-radius:12px;background:#101627;padding:12px 15px;margin:14px 0;color:#d9e3f6;font-size:14px;line-height:1.75}
+    #accountSafety summary {cursor:pointer;color:#ffd27a;font-weight:700}
+    #accountSafety p {margin:9px 0}
+    #accountSafety a {color:#8fd6ff;display:block;text-decoration:underline;text-underline-offset:4px;padding:5px 0}
+    #accountSafety summary:focus-visible,#accountSafety a:focus-visible {outline:2px solid #ffd27a}
     #linkFeedback { min-height:22px; margin-top:12px; font-size:14px; color:#c8e6ce; }
     #launchSaved[hidden] { display:none; }
     .app-card.unconfigured .host-tag-text { color:#f4d583; }
@@ -2089,6 +2094,16 @@
         <a class="btn-secondary" id="launchSaved" target="_blank" rel="noopener noreferrer" hidden>បើក Tab ថ្មី ↗</a>
       </div>
       </form><p id="linkFeedback" role="status" aria-live="polite"></p>
+      <details id="accountSafety">
+        <summary>🛡️ Security Center · សុវត្ថិភាពគណនី</summary>
+        <p id="accountSession" role="status"></p>
+        <p>ប៊ូតុងចាកចេញខាងក្រោមបិទការចូល VST Ecosystem លើ Browser នេះ។ កម្មវិធីផ្សេងមានការចូលដាច់ដោយឡែក។</p>
+        <a href="https://meta.vannsitha.com/#security" target="_blank" rel="noopener noreferrer">Meta Command · ឧបករណ៍ ប្រវត្តិ និង 2FA ↗</a>
+        <div id="adminSecurityLinks" hidden>
+          <a href="https://github.com/settings/security" target="_blank" rel="noopener noreferrer">GitHub · ការកំណត់ 2FA ↗</a>
+          <a href="https://vercel.com/account/settings/authentication" target="_blank" rel="noopener noreferrer">Vercel · សុវត្ថិភាពគណនី ↗</a>
+        </div>
+      </details>
       <button type="button" class="btn-secondary" id="toggleStars" aria-pressed="false">ផ្អាកចលនា</button>
       <button type="button" class="btn-secondary" id="logoutHub">ចាកចេញពីគណនី</button>
     </div>
@@ -2129,6 +2144,26 @@
         if (e.target === modal) closeModal();
       });
       document.getElementById('logoutHub').addEventListener('click',async()=>{try{const response=await fetch('/api/auth/logout',{method:'POST'});if(!response.ok)throw new Error();location.assign('/login');}catch{feedback.textContent='មិនអាចចាកចេញបាន។ សូមសាកម្ដងទៀត។';}});
+      const safety=document.getElementById('accountSafety');
+      const sessionInfo=document.getElementById('accountSession');
+      const adminLinks=document.getElementById('adminSecurityLinks');
+      modal.addEventListener('close',()=>{safety.open=false;});
+      safety.addEventListener('toggle',async()=>{
+        adminLinks.hidden=true;
+        sessionInfo.textContent='';
+        if (!safety.open) return;
+        sessionInfo.textContent='កំពុងពិនិត្យគណនី…';
+        try {
+          const response=await fetch('/api/auth/me',{cache:'no-store'});
+          if (response.status===401) {sessionInfo.textContent='សូមចូលគណនីម្ដងទៀត។';return;}
+          if (!response.ok) throw new Error();
+          const data=await response.json();
+          if (!data.authenticated || !data.user) throw new Error();
+          if (!safety.open) return;
+          adminLinks.hidden=data.user.role!=='ADMIN';
+          sessionInfo.textContent='បានចូលជាគណនី '+data.user.username+' · '+(location.protocol==='https:'?'HTTPS':'HTTP');
+        } catch {sessionInfo.textContent='មិនអាចបញ្ជាក់ស្ថានភាពគណនីបានទេ។';}
+      });
       // Pause decorative motion in hidden tabs and honor a saved user preference.
       const motionButton = document.getElementById('toggleStars');
       let starsPaused = false;
