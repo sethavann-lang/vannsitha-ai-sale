@@ -493,7 +493,7 @@
       width: 100%;
       min-width: 0;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       grid-template-rows: repeat(2, minmax(0, 1fr));
       gap: clamp(10px, 1.5vw, 18px);
     }
@@ -626,6 +626,16 @@
       --card-neon: #FF6B00;
       --card-neon-bright: #FF9A3D;
       --card-rgb: 255, 107, 0;
+    }
+    .theme-blue {
+      --card-neon: #248BFF;
+      --card-neon-bright: #65C6FF;
+      --card-rgb: 36, 139, 255;
+    }
+    .theme-gold {
+      --card-neon: #E9A425;
+      --card-neon-bright: #FFD277;
+      --card-rgb: 233, 164, 37;
     }
     .theme-red {
       --card-neon: #FF244C;
@@ -1047,7 +1057,7 @@
 
       .apps-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: repeat(4, minmax(0, 1fr));
+        grid-template-rows: repeat(5, minmax(0, 1fr));
         gap: clamp(6px, 1dvh, 11px);
       }
 
@@ -1188,7 +1198,7 @@
       }
     }
 
-    /* A compact animated introduction above the eight-app launcher. */
+    /* A compact animated introduction above the ten-app launcher. */
     .vst-shell { min-height:100dvh; grid-template-rows:auto minmax(140px, 1fr) auto auto; }
     .app-card { min-height:clamp(140px, 22dvh, 200px); }
     .ecosystem-hero { display:grid; grid-template-columns:1.3fr 1fr; align-items:center; gap:24px; min-width:0; width:100%; padding:0 14px; }
@@ -1492,6 +1502,18 @@
     @media(max-width:860px) and (max-height:670px) {
       .ai-hud-label { display:none; }
     }
+    @media(min-width:861px) {
+      .vst-shell { max-width:1500px; }
+      .app-card { padding-inline:clamp(10px, 1.1vw, 18px); }
+      .app-title { font-size:clamp(13px, 1.23vw, 19px); }
+      .host-tag { font-size:clamp(10px, .81vw, 12px); }
+    }
+    @media(max-width:1150px) {
+      .app-title { white-space:normal; }
+      .app-card { height:auto; min-height:112px; }
+      .host-tag { font-size:10px; }
+      .launch-cue { display:none; }
+    }
   </style>
 </head>
 <body>
@@ -1530,9 +1552,9 @@
           <span class="title-brand">VANN SITHA TRADING</span>
           <span class="title-main"><strong class="title-ai">AI</strong> <em>Ecosystem<b>.</b></em></span>
         </h1>
-        <p class="hero-sub">កម្មវិធី ៨ និងជំនួយការ AI ៦ របស់ VST នៅកន្លែងតែមួយ ចុចតែម្តងបើកបានភ្លាម។</p>
+        <p class="hero-sub">កម្មវិធី ១០ និងជំនួយការ AI ៦ របស់ VST នៅកន្លែងតែមួយ ចុចតែម្តងបើកបានភ្លាម។</p>
         <ul class="hero-meta" aria-label="សង្ខេប">
-          <li><i style="--dot:#ff9a3d"></i>៨ កម្មវិធី</li>
+          <li><i style="--dot:#ff9a3d"></i>១០ កម្មវិធី</li>
           <li><i style="--dot:#ff5e7e"></i>៦ ជំនួយការ AI</li>
           <li><i style="--dot:#52ff9f"></i>Mac · Web · Cloud</li>
         </ul>
@@ -1545,44 +1567,44 @@
                 <rect x="14" y="3" width="7" height="7" rx="1.5"/>
                 <rect x="14" y="14" width="7" height="7" rx="1.5"/>
                 <path d="M3 15.5h7M3 19.5h4.5"/>
-              </svg></span><span class="orbit-satellite" style="--angle:45deg;--sat-color:#ff6382"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              </svg></span><span class="orbit-satellite" style="--angle:36deg;--sat-color:#ff6382"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3v18"/>
                 <path d="M8 7v10"/>
                 <path d="M16 7v10"/>
                 <path d="M4 10v4"/>
                 <path d="M20 10v4"/>
-              </svg></span><span class="orbit-satellite" style="--angle:90deg;--sat-color:#52ff9f"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              </svg></span><span class="orbit-satellite" style="--angle:72deg;--sat-color:#52ff9f"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3v12"/>
                 <path d="M7 11l5 5 5-5"/>
                 <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
-              </svg></span><span class="orbit-satellite" style="--angle:135deg;--sat-color:#ffe566"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              </svg></span><span class="orbit-satellite" style="--angle:108deg;--sat-color:#ffe566"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="8"/>
                 <circle cx="12" cy="12" r="3.5"/>
                 <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
-              </svg></span><span class="orbit-satellite" style="--angle:180deg;--sat-color:#ff9a3d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              </svg></span><span class="orbit-satellite" style="--angle:144deg;--sat-color:#ff9a3d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
                 <path d="M12 8l1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2L12 8z"/>
-              </svg></span><span class="orbit-satellite" style="--angle:225deg;--sat-color:#ff6382"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              </svg></span><span class="orbit-satellite" style="--angle:180deg;--sat-color:#ff6382"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 2L11 13"/>
                 <path d="M22 2L15 22l-4-9-9-4 20-7z"/>
-              </svg></span><span class="orbit-satellite" style="--angle:270deg;--sat-color:#52ff9f"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              </svg></span><span class="orbit-satellite" style="--angle:216deg;--sat-color:#52ff9f"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="5" width="18" height="14" rx="2.5"/>
                 <path d="M16 12h2"/>
                 <circle cx="12" cy="12" r="3"/>
                 <path d="M7 9v6"/>
-              </svg></span><span class="orbit-satellite" style="--angle:315deg;--sat-color:#ffe566"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              </svg></span><span class="orbit-satellite" style="--angle:252deg;--sat-color:#ffe566"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3l4 4-4 4-4-4 4-4z"/>
                 <path d="M5 11l-2 5 5 5"/>
                 <path d="M19 11l2 5-5 5"/>
                 <circle cx="12" cy="17" r="2.5"/>
-              </svg></span></div>
+              </svg></span><span class="orbit-satellite" style="--angle:288deg;--sat-color:#65C6FF"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h5l12-5v16L8 15H3zM8 9v6m-3 0 2 6h4l-2-6"/></svg></span><span class="orbit-satellite" style="--angle:324deg;--sat-color:#FFD277"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18c0-4 6-5 6-9l-6 3-2-3 5-5V2l4 2c5 0 8 6 7 14H5Zm-1 3h16M9 7h.2"/></svg></span></div>
         <div class="orbit-core"><span class="ring-light"></span><span class="core-spark">✦</span><strong>VST</strong><small>AI ECOSYSTEM</small></div>
         <div class="orbit-floor"></div>
       </div>
     </section>
 
 
-    <!-- 2. MAIN 8-APP LAUNCHER GRID (Desktop: 4 cols x 2 rows | Phone: 2 cols x 4 rows) -->
+    <!-- 2. MAIN 10-APP LAUNCHER GRID (Desktop: 5 cols x 2 rows | Phone: 2 cols x 5 rows) -->
     <main class="apps-stage" aria-label="VST Main Applications">
       <div class="apps-grid">
         <!-- ROW 1, CARD 1: VST ERP (ORANGE) -->
@@ -1720,7 +1742,7 @@
           </div>
         </a>
 
-        <!-- ROW 2, CARD 5: VST AI Sale (ORANGE) -->
+        <!-- ROW 1, CARD 5: VST AI Sale (ORANGE) -->
         <a href="#ai-sale-studio"
            class="app-card theme-orange"
            data-app-title="VST AI Sale"
@@ -1848,6 +1870,58 @@
           </div>
           <div class="card-footer">
             <span class="host-tag"><span class="host-tag-text">Cloud Server</span></span>
+            <span class="launch-cue" aria-hidden="true">OPEN ↗</span>
+          </div>
+        </a>
+        <!-- ROW 2, CARD 9: VST Meta Command (BLUE) -->
+        <a href="https://meta.vannsitha.com/" target="_blank" rel="noopener noreferrer"
+           class="app-card theme-blue"
+           data-app-title="VST Meta Command"
+           data-app-desc="គ្រប់គ្រងផេក និងពាណិជ្ជកម្ម"
+           data-app-location="meta.vannsitha.com"
+           data-app-url="https://meta.vannsitha.com/"
+           data-app-note="Opens VST Meta Command in a new tab."
+           data-app-color="#65C6FF">
+          <span class="card-corner-hud" aria-hidden="true"></span>
+          <svg class="card-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9h5l12-5v16L8 15H3zM8 9v6m-3 0 2 6h4l-2-6"/></svg>
+          <div class="card-top">
+            <div class="app-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h5l12-5v16L8 15H3zM8 9v6m-3 0 2 6h4l-2-6"/></svg>
+            </div>
+            <span class="card-index">09</span>
+          </div>
+          <div class="card-body">
+            <h2 class="app-title">VST Meta Command</h2>
+            <p class="app-desc">គ្រប់គ្រងផេក និងពាណិជ្ជកម្ម</p>
+          </div>
+          <div class="card-footer">
+            <span class="host-tag"><span class="host-tag-text">meta.vannsitha.com</span></span>
+            <span class="launch-cue" aria-hidden="true">OPEN ↗</span>
+          </div>
+        </a>
+        <!-- ROW 2, CARD 10: Ouk Khmer AI (GOLD) -->
+        <a href="https://oukkhmerai.com/" target="_blank" rel="noopener noreferrer"
+           class="app-card theme-gold"
+           data-app-title="Ouk Khmer AI"
+           data-app-desc="ហាត់លេង និងវិភាគអុកខ្មែរជាមួយ AI"
+           data-app-location="oukkhmerai.com"
+           data-app-url="https://oukkhmerai.com/"
+           data-app-note="Opens Ouk Khmer AI in a new tab."
+           data-app-color="#FFD277">
+          <span class="card-corner-hud" aria-hidden="true"></span>
+          <svg class="card-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 18c0-4 6-5 6-9l-6 3-2-3 5-5V2l4 2c5 0 8 6 7 14H5Zm-1 3h16M9 7h.2"/></svg>
+          <div class="card-top">
+            <div class="app-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18c0-4 6-5 6-9l-6 3-2-3 5-5V2l4 2c5 0 8 6 7 14H5Zm-1 3h16M9 7h.2"/></svg>
+            </div>
+            <span class="card-index">10</span>
+          </div>
+          <div class="card-body">
+            <h2 class="app-title">Ouk Khmer AI</h2>
+            <p class="app-desc">ហាត់លេង និងវិភាគអុកខ្មែរជាមួយ AI</p>
+          </div>
+          <div class="card-footer">
+            <span class="host-tag"><span class="host-tag-text">oukkhmerai.com</span></span>
             <span class="launch-cue" aria-hidden="true">OPEN ↗</span>
           </div>
         </a>
@@ -2028,7 +2102,7 @@
       const closeBtn = document.getElementById('modalCloseBtn');
       const cards=[...document.querySelectorAll('.app-card')];
       const choice=document.getElementById('appChoice'),input=document.getElementById('appUrl'),feedback=document.getElementById('linkFeedback'),launch=document.getElementById('launchSaved');
-      const defaults={'VST ERP':'https://vst-intelligence-dashboard.sethavann.chatgpt.site/','VST Voice Studio':'https://voice.vannsitha.com/','VST Downloader':new URL('/vst_downloader',location.origin).href,'VST Sales Coach':'https://vst-sales-coach-ai.ai.studio/','VST AI Sale':new URL('/sale-studio',location.origin).href,'VST Meta Auto':'https://localhost:3443/','VST Kot Luy':'http://localhost:3000/','VST OpenClaw':'https://openclaw.139-180-143-33.sslip.io/chat/main'};
+      const defaults={'VST ERP':'https://vst-intelligence-dashboard.sethavann.chatgpt.site/','VST Voice Studio':'https://voice.vannsitha.com/','VST Downloader':new URL('/vst_downloader',location.origin).href,'VST Sales Coach':'https://vst-sales-coach-ai.ai.studio/','VST AI Sale':new URL('/sale-studio',location.origin).href,'VST Meta Auto':'https://localhost:3443/','VST Kot Luy':'http://localhost:3000/','VST OpenClaw':'https://openclaw.139-180-143-33.sslip.io/chat/main','VST Meta Command':'https://meta.vannsitha.com/','Ouk Khmer AI':'https://oukkhmerai.com/'};
       const key='vst-ecosystem-production-links-v1';
       const urls={...defaults};
       function safeUrl(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:'';}catch{return '';}}
