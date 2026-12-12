@@ -14,6 +14,27 @@ function timingSafeCompare(a: string, b: string): boolean {
   return crypto.timingSafeEqual(hashA, hashB);
 }
 
+// A bounded, per-process guard. Keep the platform's distributed limit as a separate layer.
+const attempts = new Map<string, { used: number; until: number }>();
+function reserveAttempt(req: NextRequest, secret: string) {
+  const now = Date.now();
+  const source = req.ip || (process.env.VERCEL ? req.headers.get("x-real-ip") : null);
+  if (!source) return null;
+  const key = crypto.createHmac("sha256", secret).update("login:"+source).digest("hex");
+  let bucket = attempts.get(key);
+  if (!bucket || now >= bucket.until) {
+    if (attempts.size >= 4096) {
+      for (const [k,v] of attempts) if (now >= v.until) attempts.delete(k);
+      if (attempts.size >= 4096) attempts.delete(attempts.keys().next().value!);
+    }
+    bucket = { used: 0, until: now + 60_000 };
+    attempts.set(key,bucket);
+  }
+  if (bucket.used >= 10) return { wait: Math.ceil((bucket.until-now)/1000) };
+  bucket.used++;
+  return { wait: 0, release: () => { bucket.used--; } };
+}
+
 export async function POST(req: NextRequest) {
   try {
     const authSecret = process.env.AUTH_SECRET?.trim();
@@ -27,13 +48,23 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "ការកំណត់សុវត្ថិភាពមិនទាន់រួចរាល់ (AUTH_SECRET មិនទាន់បានកំណត់ក្នុង Environment Variables ឡើយ)",
+            "សេវាចូលប្រព័ន្ធមិនទាន់រួចរាល់។",
         },
         { status: 500 }
       );
     }
 
-    const body = await req.json().catch(() => ({}));
+    const slot = reserveAttempt(req, authSecret);
+    if (slot?.wait) {
+      return NextResponse.json(
+        { error: "សូមរង់ចាំមួយភ្លែត មុននឹងព្យាយាមចូលម្ដងទៀត។" },
+        { status: 429, headers: { "Retry-After": String(slot.wait) } }
+      );
+    }
+    const body = await req.json().catch(() => null);
+    if (typeof body?.username !== "string" || typeof body?.password !== "string") {
+      return NextResponse.json({ error: "សូមពិនិត្យព័ត៌មានចូលប្រព័ន្ធ។" }, { status: 400 });
+    }
     const username = (body.username || "").trim();
     const password = (body.password || "").trim();
 
@@ -113,11 +144,12 @@ export async function POST(req: NextRequest) {
       maxAge: TOKEN_TTL_SECONDS,
     });
 
+    slot?.release?.();
     return res;
-  } catch (error: any) {
-    console.error("[Auth Login Error]", error);
+  } catch {
+    console.error("[Auth] Sign-in service error");
     return NextResponse.json(
-      { error: error?.message || "មានបញ្ហាក្នុងការផ្ទៀងផ្ទាត់ សូមព្យាយាមម្តងទៀត" },
+      { error: "មានបញ្ហាក្នុងការផ្ទៀងផ្ទាត់ សូមព្យាយាមម្តងទៀត" },
       { status: 500 }
     );
   }
